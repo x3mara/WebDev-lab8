@@ -39,7 +39,7 @@ app.post('/books',(req,res) => {
         return res.status(400).end();
     }
     const newId = books[books.length-1].id + 1;
-    const newBook = new Book(newId, req.body.author, req.body.author);
+    const newBook = new Book(newId, req.body.title, req.body.author);
     books.push(newBook);
     return res.status(201).end(JSON.stringify(newBook));
 })
